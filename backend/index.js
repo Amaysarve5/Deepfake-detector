@@ -7,6 +7,12 @@ const DeepfakeRouter = require('./Routers/DeepfakeRouter.js');
 console.log('DeepfakeRouter loaded:', typeof DeepfakeRouter);
 
 require('dotenv').config();
+
+if (!process.env.JWT_SECRET) {
+    console.error('FATAL: JWT_SECRET is not defined in backend/.env');
+    process.exit(1);
+}
+
 require('./Models/db.js');
 
 const app = express();

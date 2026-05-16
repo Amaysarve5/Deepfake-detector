@@ -1,0 +1,28 @@
+# Node
+node_modules/
+
+# Env
+.env
+
+# Big media
+*.mp4
+*.avi
+*.mov
+*.zip
+*.rar
+
+# ML models
+*.pth
+*.pt
+*.h5
+*.ckpt
+
+# Dataset folders
+dataset/
+models/
+
+# System
+__pycache__/
+
+*.keras
+temp_frames/

@@ -64,6 +64,14 @@ const login = async (req, res) => {
             });
         }
 
+        if (!process.env.JWT_SECRET) {
+            console.error('JWT_SECRET is not defined');
+            return res.status(500).json({
+                message: 'Server misconfiguration: JWT_SECRET is missing',
+                success: false
+            });
+        }
+
         const jwtToken = jwt.sign(
             { _id: user._id, email: user.email },
             process.env.JWT_SECRET,
